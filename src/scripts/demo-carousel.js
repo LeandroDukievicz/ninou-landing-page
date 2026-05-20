@@ -8,6 +8,8 @@ if (root) {
   const device = root.querySelector('[data-demo-device]');
   const list = root.querySelector('[data-demo-shortcuts]');
   const intervalMs = 3000;
+  const params = new URL(window.location.href).searchParams;
+  const screenshotMode = params.get('autoplay') === '0' && params.has('screen');
   let activeIndex = 0;
   let paused = false;
   let timer = null;
@@ -19,6 +21,10 @@ if (root) {
       const isActive = currentIndex === activeIndex;
       screen.classList.toggle('is-active', isActive);
       screen.setAttribute('aria-hidden', isActive ? 'false' : 'true');
+      if (screenshotMode) {
+        screen.hidden = !isActive;
+        screen.style.display = isActive ? '' : 'none';
+      }
     });
 
     buttons.forEach((button, currentIndex) => {
@@ -55,7 +61,10 @@ if (root) {
     schedule();
   };
 
-  const setFromButton = (index) => {
+  const setFromButton = (index, shouldPause = true) => {
+    if (shouldPause) {
+      pause();
+    }
     sync(index);
     schedule();
   };
@@ -77,11 +86,22 @@ if (root) {
     });
 
     button.addEventListener('click', () => {
-      pause();
       setFromButton(index);
     });
   });
 
-  sync(0);
-  schedule();
+  const initialScreen = params.get('screen');
+  const initialIndex = initialScreen
+    ? screens.findIndex((screen) => screen.dataset.screenId === initialScreen)
+    : 0;
+
+  if (initialIndex >= 0) {
+    sync(initialIndex);
+  } else {
+    sync(0);
+  }
+
+  if (!screenshotMode) {
+    schedule();
+  }
 }

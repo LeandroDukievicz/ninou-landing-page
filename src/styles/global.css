@@ -690,30 +690,59 @@ html[data-theme='light'] .theme-toggle {
 
 @media (max-width: 640px) {
   .page {
-    padding: 80px 16px 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+    padding: 68px 14px 22px;
   }
 
   .device {
-    width: min(100%, 360px);
-    border-radius: 48px;
+    width: min(100%, 300px);
+    border-radius: 42px;
   }
 
   .screen {
-    border-radius: 40px;
+    border-radius: 34px;
+  }
+
+  .device-shell {
+    order: -1;
+  }
+
+  .copy-panel,
+  .copy-panel--right {
+    max-width: none;
+    width: 100%;
+    justify-self: stretch;
   }
 
   .hero {
-    padding-inline: 20px;
+    padding-inline: 18px;
   }
 
   .screen__footer {
-    left: 18px;
-    right: 18px;
-    bottom: 18px;
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
   }
 
   .copy-panel {
     text-align: left;
+    font-size: 13px;
+  }
+
+  .copy-panel h1 {
+    margin-top: 12px;
+    font-size: 34px;
+  }
+
+  .copy-panel--right {
+    text-align: left;
+  }
+
+  .copy-panel--right h2 {
+    font-size: 22px;
   }
 
   .copy-panel p {
@@ -723,11 +752,27 @@ html[data-theme='light'] .theme-toggle {
 
   .feature-list li {
     max-width: none;
+    font-size: 12px;
+  }
+
+  .shortcut-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .shortcut-list button {
+    min-height: 42px;
+    padding: 8px 10px;
+    font-size: 11px;
+    text-align: center;
   }
 
   .theme-toggle {
     top: 14px;
     right: 14px;
+  }
+
+  .landing-footer {
+    display: none;
   }
 }
 

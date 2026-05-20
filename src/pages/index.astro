@@ -2,6 +2,14 @@
 import '../styles/global.css';
 import { demoScreens, landingHighlights, quickLinks } from '../data/site.js';
 
+const selectedScreenId = Astro.url.searchParams.get('screen') ?? demoScreens[0].id;
+const screenshotMode = Astro.url.searchParams.get('autoplay') === '0' && Astro.url.searchParams.has('screen');
+const activeScreenshotIndex = Math.max(0, demoScreens.findIndex((screen) => screen.id === selectedScreenId));
+const activeScreenshot = demoScreens[activeScreenshotIndex] ?? demoScreens[0];
+const visibleScreens = screenshotMode
+  ? demoScreens.filter((screen) => screen.id === selectedScreenId)
+  : demoScreens;
+
 const stars = [
   { top: '6%', left: '63%', size: 1.5, delay: '0.2s', duration: '4.8s', opacity: 0.22 },
   { top: '10%', left: '23%', size: 1.2, delay: '1.2s', duration: '5.2s', opacity: 0.28 },
@@ -88,15 +96,16 @@ const stars = [
               <span></span>
             </div>
 
-            <div class="screen-viewport">
-              {demoScreens.map((screen, index) => (
+            {screenshotMode ? (
+              <div class="screen-viewport">
                 <section
-                  class={`demo-screen ${index === 0 ? 'is-active' : ''}`}
+                  class="demo-screen is-active"
                   data-demo-screen
-                  data-accent={screen.accent}
-                  data-accent-soft={screen.accentSoft}
-                  data-orb={screen.orb}
-                  aria-hidden={index === 0 ? 'false' : 'true'}
+                  data-screen-id={activeScreenshot.id}
+                  data-accent={activeScreenshot.accent}
+                  data-accent-soft={activeScreenshot.accentSoft}
+                  data-orb={activeScreenshot.orb}
+                  aria-hidden="false"
                 >
                   <div class="hero">
                     <div class="moon-stage" aria-hidden="true">
@@ -113,22 +122,65 @@ const stars = [
                       </div>
                     </div>
 
-                    <span class="eyebrow eyebrow--center">{screen.eyebrow}</span>
+                    <span class="eyebrow eyebrow--center">{activeScreenshot.eyebrow}</span>
 
-                    <h2 class="serif">{screen.title}</h2>
+                    <h2 class="serif">{activeScreenshot.title}</h2>
 
-                    <p>{screen.description}</p>
+                    <p>{activeScreenshot.description}</p>
                   </div>
 
                   <div class="screen__footer">
-                    <button class="cta" type="button" style={`--cta-accent:${screen.accent}; --cta-accent-soft:${screen.accentSoft};`}>
-                      {screen.cta}
+                    <button class="cta" type="button" style={`--cta-accent:${activeScreenshot.accent}; --cta-accent-soft:${activeScreenshot.accentSoft};`}>
+                      {activeScreenshot.cta}
                       <span aria-hidden="true">→</span>
                     </button>
                   </div>
                 </section>
-              ))}
-            </div>
+              </div>
+            ) : (
+              <div class="screen-viewport">
+                {visibleScreens.map((screen, index) => (
+                  <section
+                    class={`demo-screen ${index === 0 ? 'is-active' : ''}`}
+                    data-demo-screen
+                    data-screen-id={screen.id}
+                    data-accent={screen.accent}
+                    data-accent-soft={screen.accentSoft}
+                    data-orb={screen.orb}
+                    aria-hidden={index === 0 ? 'false' : 'true'}
+                  >
+                    <div class="hero">
+                      <div class="moon-stage" aria-hidden="true">
+                        <div class="moon-glow"></div>
+                        <div class="moon">
+                          <span class="moon__spot moon__spot--1"></span>
+                          <span class="moon__spot moon__spot--2"></span>
+                          <span class="moon__spot moon__spot--3"></span>
+                        </div>
+                        <div class="sleep-z" aria-hidden="true">
+                          <span>Z</span>
+                          <span>Z</span>
+                          <span>Z</span>
+                        </div>
+                      </div>
+
+                      <span class="eyebrow eyebrow--center">{screen.eyebrow}</span>
+
+                      <h2 class="serif">{screen.title}</h2>
+
+                      <p>{screen.description}</p>
+                    </div>
+
+                    <div class="screen__footer">
+                      <button class="cta" type="button" style={`--cta-accent:${screen.accent}; --cta-accent-soft:${screen.accentSoft};`}>
+                        {screen.cta}
+                        <span aria-hidden="true">→</span>
+                      </button>
+                    </div>
+                  </section>
+                ))}
+              </div>
+            )}
           </div>
         </div>
       </section>
@@ -139,7 +191,7 @@ const stars = [
 
         <div class="shortcut-list" aria-label="Atalhos de telas" data-demo-shortcuts>
           {quickLinks.map((item, index) => (
-            <button type="button" class={index === 0 ? 'is-active' : ''} data-demo-screen-button>
+            <button type="button" class={screenshotMode ? (index === activeScreenshotIndex ? 'is-active' : '') : (index === 0 ? 'is-active' : '')} data-demo-screen-button>
               {item}
             </button>
           ))}
