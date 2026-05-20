@@ -367,6 +367,44 @@ button {
     inset 14px 14px 18px rgba(255, 188, 94, 0.18);
 }
 
+.sleep-z {
+  position: absolute;
+  top: 10px;
+  left: calc(50% + 16px);
+  width: 70px;
+  height: 68px;
+  pointer-events: none;
+}
+
+.sleep-z span {
+  position: absolute;
+  color: rgba(255, 220, 166, 0.94);
+  font-family: var(--font-serif);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0;
+  text-shadow: 0 0 14px rgba(255, 215, 152, 0.22);
+  animation: zFloat 2.8s ease-in-out infinite;
+}
+
+.sleep-z span:nth-child(1) {
+  left: 0;
+  top: 14px;
+}
+
+.sleep-z span:nth-child(2) {
+  left: 14px;
+  top: 4px;
+  animation-delay: 0.45s;
+}
+
+.sleep-z span:nth-child(3) {
+  left: 28px;
+  top: -6px;
+  animation-delay: 0.9s;
+}
+
 .moon::before {
   content: '';
   position: absolute;
@@ -549,6 +587,27 @@ html[data-theme='light'] .theme-toggle {
   50% {
     transform: scale(1.25);
     opacity: 0.92;
+  }
+}
+
+@keyframes zFloat {
+  0% {
+    transform: translate3d(0, 10px, 0) scale(0.75);
+    opacity: 0;
+  }
+
+  18% {
+    opacity: 1;
+  }
+
+  58% {
+    transform: translate3d(16px, -18px, 0) scale(1);
+    opacity: 0.82;
+  }
+
+  100% {
+    transform: translate3d(28px, -38px, 0) scale(1.12);
+    opacity: 0;
   }
 }
 
