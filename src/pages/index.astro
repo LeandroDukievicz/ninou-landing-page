@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { landingHighlights, quickLinks } from '../data/site.js';
+import { demoScreens, landingHighlights, quickLinks } from '../data/site.js';
 
 const stars = [
   { top: '6%', left: '63%', size: 1.5, delay: '0.2s', duration: '4.8s', opacity: 0.22 },
@@ -38,7 +38,7 @@ const stars = [
       <span data-theme-label>Modo claro</span>
     </button>
 
-    <main class="page">
+    <main class="page" data-demo-carousel>
       <aside class="copy-panel">
         <span class="eyebrow">Protótipo</span>
         <h1>Ninou</h1>
@@ -59,7 +59,7 @@ const stars = [
       </aside>
 
       <section class="device-shell" aria-label="Mockup do aplicativo Ninou">
-        <div class="device">
+        <div class="device" data-demo-device>
           <div class="screen">
             <div class="stars" aria-hidden="true">
               {stars.map((star) => (
@@ -83,44 +83,51 @@ const stars = [
             </div>
 
             <div class="indicator" aria-hidden="true">
-              <span></span>
+              <span class="is-active"></span>
               <span></span>
               <span></span>
             </div>
 
-            <div class="hero">
-              <div class="moon-stage" aria-hidden="true">
-                <div class="moon-glow"></div>
-                <div class="moon">
-                  <span class="moon__spot moon__spot--1"></span>
-                  <span class="moon__spot moon__spot--2"></span>
-                  <span class="moon__spot moon__spot--3"></span>
-                </div>
-                <div class="sleep-z" aria-hidden="true">
-                  <span>Z</span>
-                  <span>Z</span>
-                  <span>Z</span>
-                </div>
-              </div>
+            <div class="screen-viewport">
+              {demoScreens.map((screen, index) => (
+                <section
+                  class={`demo-screen ${index === 0 ? 'is-active' : ''}`}
+                  data-demo-screen
+                  data-accent={screen.accent}
+                  data-accent-soft={screen.accentSoft}
+                  data-orb={screen.orb}
+                  aria-hidden={index === 0 ? 'false' : 'true'}
+                >
+                  <div class="hero">
+                    <div class="moon-stage" aria-hidden="true">
+                      <div class="moon-glow"></div>
+                      <div class="moon">
+                        <span class="moon__spot moon__spot--1"></span>
+                        <span class="moon__spot moon__spot--2"></span>
+                        <span class="moon__spot moon__spot--3"></span>
+                      </div>
+                      <div class="sleep-z" aria-hidden="true">
+                        <span>Z</span>
+                        <span>Z</span>
+                        <span>Z</span>
+                      </div>
+                    </div>
 
-              <span class="eyebrow eyebrow--center">Bem-vindos ao Ninou</span>
+                    <span class="eyebrow eyebrow--center">{screen.eyebrow}</span>
 
-              <h2 class="serif">
-                Noites <em>tranquilas</em><br />
-                começam aqui.
-              </h2>
+                    <h2 class="serif">{screen.title}</h2>
 
-              <p>
-                Sons que acalmam, histórias com a cara da sua família.
-                Sem anúncios, sem pressa.
-              </p>
-            </div>
+                    <p>{screen.description}</p>
+                  </div>
 
-            <div class="screen__footer">
-              <button class="cta" type="button">
-                Criar perfil
-                <span aria-hidden="true">→</span>
-              </button>
+                  <div class="screen__footer">
+                    <button class="cta" type="button" style={`--cta-accent:${screen.accent}; --cta-accent-soft:${screen.accentSoft};`}>
+                      {screen.cta}
+                      <span aria-hidden="true">→</span>
+                    </button>
+                  </div>
+                </section>
+              ))}
             </div>
           </div>
         </div>
@@ -130,9 +137,9 @@ const stars = [
         <span class="eyebrow" style="background: rgba(180, 116, 28, 0.2); border-color: rgba(255, 192, 97, 0.18);">Telas</span>
         <h2 class="serif">Atalhos rápidos</h2>
 
-        <div class="shortcut-list" aria-label="Atalhos de telas">
+        <div class="shortcut-list" aria-label="Atalhos de telas" data-demo-shortcuts>
           {quickLinks.map((item, index) => (
-            <button type="button" class={index === 0 ? 'is-active' : ''}>
+            <button type="button" class={index === 0 ? 'is-active' : ''} data-demo-screen-button>
               {item}
             </button>
           ))}
@@ -147,5 +154,6 @@ const stars = [
     </footer>
 
     <script type="module" src="/src/scripts/theme.js"></script>
+    <script type="module" src="/src/scripts/demo-carousel.js"></script>
   </body>
 </html>

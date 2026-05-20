@@ -314,12 +314,17 @@ button {
 
 .indicator span:first-child {
   width: 18px;
-  background: var(--accent-purple);
+  background: var(--demo-accent, var(--accent-purple));
 }
 
 .indicator span:nth-child(2),
 .indicator span:nth-child(3) {
   width: 5px;
+}
+
+.indicator span.is-active {
+  background: var(--demo-accent, var(--accent-purple));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--demo-accent, var(--accent-purple)) 18%, transparent);
 }
 
 .hero {
@@ -330,6 +335,29 @@ button {
   align-content: start;
   text-align: center;
   padding: 14px 26px 0;
+}
+
+.screen-viewport {
+  position: absolute;
+  inset: 52px 0 84px;
+  z-index: 2;
+}
+
+.demo-screen {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  opacity: 0;
+  transform: translateY(12px) scale(0.985);
+  transition: opacity 360ms ease, transform 420ms ease;
+  pointer-events: none;
+}
+
+.demo-screen.is-active {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
 }
 
 .moon-stage {
@@ -346,7 +374,7 @@ button {
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 185, 70, 0.2), transparent 66%);
+  background: radial-gradient(circle, var(--demo-orb, rgba(255, 185, 70, 0.2)), transparent 66%);
   transform: scale(1.24);
 }
 
@@ -359,7 +387,7 @@ button {
     radial-gradient(circle at 36% 34%, rgba(255, 236, 176, 0.48) 0 5px, transparent 5.4px),
     radial-gradient(circle at 61% 59%, rgba(255, 236, 176, 0.22) 0 6px, transparent 6.6px),
     radial-gradient(circle at 53% 74%, rgba(255, 236, 176, 0.38) 0 3px, transparent 3.6px),
-    radial-gradient(circle at 50% 46%, #d8831d 0%, #c16c13 42%, #975105 74%, #6a3503 100%);
+    radial-gradient(circle at 50% 46%, color-mix(in srgb, var(--demo-accent, #d8831d) 88%, white 12%) 0%, color-mix(in srgb, var(--demo-accent, #c16c13) 78%, black 22%) 42%, #975105 74%, #6a3503 100%);
   box-shadow:
     0 0 0 1px rgba(255, 204, 113, 0.08),
     0 16px 42px rgba(0, 0, 0, 0.18),
@@ -450,7 +478,7 @@ button {
 
 .eyebrow--center {
   margin-top: 28px;
-  border-color: rgba(255, 192, 97, 0.18);
+  border-color: color-mix(in srgb, var(--demo-accent, var(--accent-purple)) 22%, transparent);
   background: transparent;
   color: rgba(255, 223, 175, 0.94);
 }
@@ -491,8 +519,8 @@ button {
   border: 0;
   border-radius: 14px;
   color: var(--button-text);
-  background: linear-gradient(180deg, var(--accent-purple), var(--accent-purple-deep));
-  box-shadow: 0 10px 26px -10px rgba(95, 44, 255, 0.72);
+  background: linear-gradient(180deg, var(--cta-accent, var(--demo-accent, var(--accent-purple))), color-mix(in srgb, var(--cta-accent, var(--demo-accent, var(--accent-purple))) 72%, black 28%));
+  box-shadow: 0 10px 26px -10px color-mix(in srgb, var(--cta-accent, var(--demo-accent, var(--accent-purple))) 68%, transparent);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -533,8 +561,8 @@ button {
 
 .shortcut-list button.is-active {
   color: var(--text-strong);
-  border-color: rgba(95, 44, 255, 0.52);
-  background: rgba(95, 44, 255, 0.14);
+  border-color: var(--demo-accent, rgba(95, 44, 255, 0.52));
+  background: var(--demo-accent-soft, rgba(95, 44, 255, 0.14));
 }
 
 .shortcut-reset {
