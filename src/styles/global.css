@@ -577,6 +577,18 @@ html[data-theme='light'] .theme-toggle {
   line-height: 1;
 }
 
+.landing-footer {
+  position: relative;
+  z-index: 1;
+  max-width: 920px;
+  margin: -10px auto 22px;
+  padding: 0 18px 8px;
+  text-align: center;
+  color: var(--text-soft);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
 @keyframes twinkle {
   0%,
   100% {

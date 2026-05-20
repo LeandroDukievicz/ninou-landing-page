@@ -1,3 +1,5 @@
+import { resolveTheme, themeLabel } from '../lib/theme.js';
+
 const storageKey = 'ninou_theme';
 const root = document.documentElement;
 const label = document.querySelector('[data-theme-label]');
@@ -7,15 +9,16 @@ if (button && label) {
   const applyTheme = (theme) => {
     root.dataset.theme = theme;
     document.body.dataset.themeHost = theme;
-    label.textContent = theme === 'dark' ? 'Modo claro' : 'Modo escuro';
+    label.textContent = themeLabel(theme);
     button.setAttribute('aria-label', theme === 'dark' ? 'Alternar para modo claro' : 'Alternar para modo escuro');
     localStorage.setItem(storageKey, theme);
   };
 
-  const urlTheme = new URL(window.location.href).searchParams.get('theme');
-  const preferred = urlTheme
-    || localStorage.getItem(storageKey)
-    || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+  const preferred = resolveTheme({
+    url: window.location.href,
+    savedTheme: localStorage.getItem(storageKey) || undefined,
+    prefersLight: window.matchMedia('(prefers-color-scheme: light)').matches,
+  });
 
   applyTheme(preferred);
 
