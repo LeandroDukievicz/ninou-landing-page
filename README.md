@@ -64,19 +64,19 @@ O objetivo é manter o foco no mockup do app sem quebrar a leitura nem a explora
 
 As capturas estáticas ficam em `docs/screenshots/` e mostram cada estado do carrossel em modo de documentação.
 
-| Tela | Arquivo | Função |
-| --- | --- | --- |
-| Onboarding | `docs/screenshots/01-onboarding.png` | Primeira entrada no app, com foco em criar o perfil da criança. |
-| Home | `docs/screenshots/02-home.png` | Tela inicial com a continuação da rotina da noite. |
-| Biblioteca de sons | `docs/screenshots/03-sounds.png` | Catálogo de sons de fundo para misturar e tocar. |
-| Player de som | `docs/screenshots/04-sound-player.png` | Controle de reprodução, volume e timer. |
-| Criar história | `docs/screenshots/05-create-story.png` | Fluxo para montar uma história personalizada. |
-| Biblioteca de histórias | `docs/screenshots/06-library.png` | Lista de histórias prontas para escolher. |
-| Player de história | `docs/screenshots/07-story-player.png` | Leitura guiada com ritmo mais sereno. |
-| Rotina noturna | `docs/screenshots/08-routine.png` | Sequência repetível para a noite. |
-| Perfil | `docs/screenshots/09-profile.png` | Estado do perfil e voz dos pais no navegador. |
-| Configurações | `docs/screenshots/10-settings.png` | Ajustes de tema, áudio e privacidade. |
-| Gravar voz | `docs/screenshots/11-voice.png` | Entrada para capturar a voz dos pais. |
+| Tela | Preview | Arquivo | Função |
+| --- | --- | --- | --- |
+| Onboarding | <img src="docs/screenshots/01-onboarding.png" alt="Tela de onboarding do app Ninou" width="220"> | `docs/screenshots/01-onboarding.png` | Primeira entrada no app, com foco em criar o perfil da criança. |
+| Home | <img src="docs/screenshots/02-home.png" alt="Tela inicial do app Ninou" width="220"> | `docs/screenshots/02-home.png` | Tela inicial com a continuação da rotina da noite. |
+| Biblioteca de sons | <img src="docs/screenshots/03-sounds.png" alt="Biblioteca de sons do app Ninou" width="220"> | `docs/screenshots/03-sounds.png` | Catálogo de sons de fundo para misturar e tocar. |
+| Player de som | <img src="docs/screenshots/04-sound-player.png" alt="Player de som do app Ninou" width="220"> | `docs/screenshots/04-sound-player.png` | Controle de reprodução, volume e timer. |
+| Criar história | <img src="docs/screenshots/05-create-story.png" alt="Tela de criação de história do app Ninou" width="220"> | `docs/screenshots/05-create-story.png` | Fluxo para montar uma história personalizada. |
+| Biblioteca de histórias | <img src="docs/screenshots/06-library.png" alt="Biblioteca de histórias do app Ninou" width="220"> | `docs/screenshots/06-library.png` | Lista de histórias prontas para escolher. |
+| Player de história | <img src="docs/screenshots/07-story-player.png" alt="Player de história do app Ninou" width="220"> | `docs/screenshots/07-story-player.png` | Leitura guiada com ritmo mais sereno. |
+| Rotina noturna | <img src="docs/screenshots/08-routine.png" alt="Tela de rotina noturna do app Ninou" width="220"> | `docs/screenshots/08-routine.png` | Sequência repetível para a noite. |
+| Perfil | <img src="docs/screenshots/09-profile.png" alt="Tela de perfil do app Ninou" width="220"> | `docs/screenshots/09-profile.png` | Estado do perfil e voz dos pais no navegador. |
+| Configurações | <img src="docs/screenshots/10-settings.png" alt="Tela de configurações do app Ninou" width="220"> | `docs/screenshots/10-settings.png` | Ajustes de tema, áudio e privacidade. |
+| Gravar voz | <img src="docs/screenshots/11-voice.png" alt="Tela de gravação de voz do app Ninou" width="220"> | `docs/screenshots/11-voice.png` | Entrada para capturar a voz dos pais. |
 
 Para renderizar uma tela específica e gerar documentação, use:
 
