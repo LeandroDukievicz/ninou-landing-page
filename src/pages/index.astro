@@ -1,0 +1,136 @@
+---
+import '../styles/global.css';
+import { landingHighlights, quickLinks } from '../data/site.js';
+
+const stars = [
+  { top: '6%', left: '63%', size: 1.5, delay: '0.2s', duration: '4.8s', opacity: 0.22 },
+  { top: '10%', left: '23%', size: 1.2, delay: '1.2s', duration: '5.2s', opacity: 0.28 },
+  { top: '18%', left: '48%', size: 1.8, delay: '0.6s', duration: '4.2s', opacity: 0.3 },
+  { top: '29%', left: '19%', size: 1.3, delay: '2s', duration: '5.3s', opacity: 0.18 },
+  { top: '34%', left: '70%', size: 1.4, delay: '1.7s', duration: '4.7s', opacity: 0.24 },
+  { top: '47%', left: '25%', size: 1.2, delay: '2.6s', duration: '4.4s', opacity: 0.22 },
+  { top: '58%', left: '79%', size: 1.7, delay: '1.1s', duration: '5.5s', opacity: 0.28 },
+  { top: '63%', left: '12%', size: 1.1, delay: '0.9s', duration: '4.6s', opacity: 0.2 },
+  { top: '74%', left: '42%', size: 1.25, delay: '2.3s', duration: '5.1s', opacity: 0.16 },
+  { top: '82%', left: '88%', size: 1.45, delay: '1.5s', duration: '4.1s', opacity: 0.22 },
+  { top: '87%', left: '57%', size: 1.1, delay: '0.4s', duration: '4.9s', opacity: 0.18 },
+];
+---
+
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Ninou apresenta histórias e sons de ninar em uma landing page leve, responsiva e com controle de tema." />
+    <meta name="theme-color" content="#020203" />
+    <title>Ninou — Sons & Histórias</title>
+  </head>
+  <body data-theme-host="dark">
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Alternar tema">
+      <span class="theme-toggle__icon" aria-hidden="true">☾</span>
+      <span data-theme-label>Modo claro</span>
+    </button>
+
+    <main class="page">
+      <aside class="copy-panel">
+        <span class="eyebrow">Protótipo</span>
+        <h1>Ninou</h1>
+        <p>
+          App de ruídos brancos e histórias de ninar personalizadas com a voz dos pais.
+          Navegação interativa - clique nos botões para explorar.
+        </p>
+
+        <ul class="feature-list" aria-label="Recursos do produto">
+          {landingHighlights.map((item) => <li>{item}</li>)}
+        </ul>
+
+        <div class="aside-note">
+          <strong>Dica</strong>
+          Use o botão no topo direito para alternar entre modo claro e escuro.
+          Recarregue se quiser refazer o onboarding.
+        </div>
+      </aside>
+
+      <section class="device-shell" aria-label="Mockup do aplicativo Ninou">
+        <div class="device">
+          <div class="screen">
+            <div class="stars" aria-hidden="true">
+              {stars.map((star) => (
+                <span
+                  class="star"
+                  style={`top:${star.top}; left:${star.left}; width:${star.size}px; height:${star.size}px; --twinkle-delay:${star.delay}; --twinkle-duration:${star.duration}; --twinkle-opacity:${star.opacity};`}
+                />
+              ))}
+            </div>
+
+            <div class="statusbar" aria-hidden="true">
+              <span>9:41</span>
+              <div class="statusbar__icons">
+                <svg width="16" height="10" viewBox="0 0 16 10" fill="none">
+                  <rect x="0" y="6" width="3" height="4" rx="1" fill="currentColor" />
+                  <rect x="4" y="4" width="3" height="6" rx="1" fill="currentColor" />
+                  <rect x="8" y="2" width="3" height="8" rx="1" fill="currentColor" />
+                  <rect x="12" y="0" width="3" height="10" rx="1" fill="currentColor" />
+                </svg>
+              </div>
+            </div>
+
+            <div class="indicator" aria-hidden="true">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+
+            <div class="hero">
+              <div class="moon-stage" aria-hidden="true">
+                <div class="moon-glow"></div>
+                <div class="moon">
+                  <span class="moon__spot moon__spot--1"></span>
+                  <span class="moon__spot moon__spot--2"></span>
+                  <span class="moon__spot moon__spot--3"></span>
+                </div>
+              </div>
+
+              <span class="eyebrow eyebrow--center">Bem-vindos ao Ninou</span>
+
+              <h2 class="serif">
+                Noites <em>tranquilas</em><br />
+                começam aqui.
+              </h2>
+
+              <p>
+                Sons que acalmam, histórias com a cara da sua família.
+                Sem anúncios, sem pressa.
+              </p>
+            </div>
+
+            <div class="screen__footer">
+              <button class="cta" type="button">
+                Criar perfil
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="copy-panel copy-panel--right">
+        <span class="eyebrow" style="background: rgba(180, 116, 28, 0.2); border-color: rgba(255, 192, 97, 0.18);">Telas</span>
+        <h2 class="serif">Atalhos rápidos</h2>
+
+        <div class="shortcut-list" aria-label="Atalhos de telas">
+          {quickLinks.map((item, index) => (
+            <button type="button" class={index === 0 ? 'is-active' : ''}>
+              {item}
+            </button>
+          ))}
+        </div>
+
+        <button class="shortcut-reset" type="button">↻ Resetar perfil</button>
+      </aside>
+    </main>
+
+    <script type="module" src="/src/scripts/theme.js"></script>
+  </body>
+</html>
