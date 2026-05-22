@@ -17,6 +17,9 @@
   --accent-gold: #E8B261;
   --accent-rose: #D8A27E;
   --accent-teal: #8FC7C2;
+  --moon-color: #D49330;
+  --moon-glow: rgba(255, 185, 70, 0.2);
+  --moon-shadow: #6A3503;
   --device-bg-start: #120F35;
   --device-bg-end: #05060E;
   --device-edge: #09090D;
@@ -41,6 +44,9 @@ html[data-theme='light'] {
   --accent-gold: #F0C16B;
   --accent-rose: #E5B48B;
   --accent-teal: #A2D2CD;
+  --moon-color: #E09B35;
+  --moon-glow: rgba(255, 198, 110, 0.2);
+  --moon-shadow: #7A4308;
   --device-bg-start: #AC7A12;
   --device-bg-end: #7D530B;
   --device-edge: #040404;
@@ -374,7 +380,7 @@ button {
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  background: radial-gradient(circle, var(--demo-orb, rgba(255, 185, 70, 0.2)), transparent 66%);
+  background: radial-gradient(circle, var(--moon-glow), transparent 66%);
   transform: scale(1.24);
 }
 
@@ -387,7 +393,7 @@ button {
     radial-gradient(circle at 36% 34%, rgba(255, 236, 176, 0.48) 0 5px, transparent 5.4px),
     radial-gradient(circle at 61% 59%, rgba(255, 236, 176, 0.22) 0 6px, transparent 6.6px),
     radial-gradient(circle at 53% 74%, rgba(255, 236, 176, 0.38) 0 3px, transparent 3.6px),
-    radial-gradient(circle at 50% 46%, color-mix(in srgb, var(--demo-accent, #d8831d) 88%, white 12%) 0%, color-mix(in srgb, var(--demo-accent, #c16c13) 78%, black 22%) 42%, #975105 74%, #6a3503 100%);
+    radial-gradient(circle at 50% 46%, color-mix(in srgb, var(--moon-color) 88%, white 12%) 0%, color-mix(in srgb, var(--moon-color) 78%, black 22%) 42%, color-mix(in srgb, var(--moon-shadow) 72%, var(--moon-color) 28%) 74%, var(--moon-shadow) 100%);
   box-shadow:
     0 0 0 1px rgba(255, 204, 113, 0.08),
     0 16px 42px rgba(0, 0, 0, 0.18),
@@ -473,7 +479,7 @@ button {
   position: absolute;
   inset: -28px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 197, 89, 0.18), transparent 65%);
+  background: radial-gradient(circle, var(--moon-glow), transparent 65%);
 }
 
 .eyebrow--center {
